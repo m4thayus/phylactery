@@ -105,6 +105,11 @@ bash hooks/learn.sh --stats     # sessions, turns and note writes per day
 of a list the index header calls complete. A permalink that diverges from its filename makes the
 index print an identifier that resolves nowhere.
 
+## Conventions
+
+Commit subjects follow [Conventional Commits](https://www.conventionalcommits.org/). Types in use:
+`feat`, `fix`, `docs`, `refactor`, `chore`, `style`, `build`. The issue labels are the same set.
+
 ## Dependencies
 
 - `jq` — every hook parses its payload with it.
