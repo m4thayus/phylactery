@@ -1,0 +1,21 @@
+{
+  "name": "phylactery",
+  "owner": {
+    "name": "Matt Williams"
+  },
+  "metadata": {
+    "description": "A memory that tends itself.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "phylactery",
+      "description": "A memory that tends itself. Basic Memory hooks for Claude Code, and a pass that prunes what they wrote.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Matt Williams"
+      },
+      "source": "./"
+    }
+  ]
+}

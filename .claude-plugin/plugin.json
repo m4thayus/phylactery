@@ -1,0 +1,8 @@
+{
+  "name": "phylactery",
+  "version": "0.1.0",
+  "description": "A memory that tends itself. Basic Memory hooks for Claude Code, and a pass that prunes what they wrote.",
+  "author": {
+    "name": "Matt Williams"
+  }
+}
