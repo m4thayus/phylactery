@@ -1,17 +1,15 @@
 # phylactery
+### Auto-memory for Claude Code
 
-An agent forgets everything when the session ends. This gives it a memory that outlives the session,
-and a pass that prunes the memory so it stays worth reading.
+> Only I am beyond death's reach. Only I know the secret to true immortality!<br />
+> — Acererak
+
+An agent forgets everything when the session ends. This gives it a memory that survives that, and a
+pass that prunes the memory so it stays worth reading.
 
 The store is [Basic Memory](https://basicmemory.com) — plain Markdown notes on disk, reachable over
 MCP. Three hooks wrap it. One prints what the store holds at session start, one retrieves the notes
 that match each message, and one asks the model whether the turn taught it anything durable.
-
-## The name
-
-A phylactery is the vessel that holds a soul outside the body it came from. The memory survives the
-session the way the soul survives the body, so the word names the container rather than the contents.
-It is the fantasy sense, not the Jewish ritual object that shares the English word.
 
 ## What ships
 
@@ -36,6 +34,17 @@ run.
 Nothing closes a note whose reason for existing has ended. `learn.sh` writes correctly and nothing
 sweeps, so a note about a merged pull request stays in the index forever. The dream is that sweep.
 
+It runs on a tiredness gate, not on session end — the gate fires once enough notes are new or changed
+since the last dream. That same delta set is what the dream is shown, marked, so a plot the dream
+declined to resurrect last night stays inert tonight unless a *marked* note touches it. No memory of
+past verdicts needed.
+
+The graveyard is invisible to every hook above — `recall.sh` never searches it — and fully visible to
+the dream, so a model deciding what to bury can see what's already buried and won't re-propose it.
+
+The model classifies; it doesn't execute. A dream verdict is a name and a verb. The hook code is what
+actually moves or deletes the file.
+
 **Not built yet.** The vocabulary below is settled, and the words are the interface — the journal and
 the agent definition both assume them.
 
@@ -56,12 +65,17 @@ the agent definition both assume them.
 The roles exist because permalink stability is the stake. Inbound links point at a permalink, so the
 better-linked note has to be the survivor.
 
+### The journal
+
+Every dream writes one entry: what it buried, what it resurrected, what it exiled, what it grafted.
+Exiles are named on one line each rather than counted — an exile is unreviewable by the time it fires,
+so there's nothing left to act on, but the name is still the shortest record of what's gone.
+
 ## Install
 
 ```bash
-claude
-/plugin marketplace add m4thayus/phylactery
-/plugin install phylactery@phylactery
+claude plugin marketplace add m4thayus/phylactery
+claude plugin install phylactery@phylactery
 ```
 
 The plugin declares its own hooks, so nothing goes in `settings.json`.
