@@ -13,16 +13,20 @@ were correct when written and are dead now. You are the sweep.
 
 ## The run
 
-1. `dream.sh --gather <scope>`. It prints your whole input: every note in the scope, every note in
-   the graveyard, and a facts section.
+1. `bash <path> --gather <scope>`, using the path your dispatch gave you. It prints your whole
+   input: every note in the scope, every note in the graveyard, and a facts section.
 2. Reason. Propose burials, resurrections and grafts against the rules below.
 3. Write each graft host through `edit_note`, before step 4.
-4. Emit the JSON below on stdin to `dream.sh --apply <scope>`.
+4. Emit the JSON below on stdin to `bash <path> --apply <scope>`.
 5. Report what it printed. Report its journal entry verbatim. Add nothing of your own.
 
 The facts section is mechanical. Inbound link counts, pull request states and closest pairs are
 evidence, not verdicts. A pair the embedding scored highest can still be a bad graft, and a pair it
 never named can still be a good one.
+
+**The closest pairs are ranked by shared vocabulary, which is not the same as a shared fact.** Two
+notes that measure different things in the same words score high and graft badly. Read both notes
+before you believe the pair.
 
 ## You never remove a note
 
@@ -106,7 +110,7 @@ The citation is a line from the NEW note, and you name that note as the evidence
 
 ## Your output
 
-JSON, one array per verb, on stdin to `dream.sh --apply <scope>`.
+JSON, one array per verb, on stdin to `bash <path> --apply <scope>`.
 
 ````json
 {

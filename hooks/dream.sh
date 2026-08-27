@@ -180,11 +180,15 @@ gather() {
   out=$(
     printf '# Dream input — %s\n\n' "$scope"
     printf '%s notes in scope, %s in the graveyard.\n' "$(count "$notes")" "$(count "$buried")"
-    case $marking in
-      first)  printf 'This scope has never been dreamed, so every note is marked **NEW**.\n' ;;
-      sync) printf 'More than half this scope changed at once, which reads as a sync rather than as churn. **No note is marked NEW.**\n' ;;
-      *)    printf 'Notes changed since the last dream are marked **NEW**. They are the only notes that can justify a resurrection.\n' ;;
-    esac
+    # `if`, not `case`. Apple ships bash 3.2, whose parser cannot read a case pattern's `)` inside a
+    # command substitution, and this whole block is one.
+    if [ "$marking" = first ]; then
+      printf 'This scope has never been dreamed, so every note is marked **NEW**.\n'
+    elif [ "$marking" = sync ]; then
+      printf 'More than half this scope changed at once, which reads as a sync rather than as churn. **No note is marked NEW.**\n'
+    else
+      printf 'Notes changed since the last dream are marked **NEW**. They are the only notes that can justify a resurrection.\n'
+    fi
 
     printf '\n## Facts\n\nGathered mechanically. Nothing here is a verdict.\n'
     printf '\n### Inbound links\n\n`relations` counts whole `## Relations` lines, which a removal deletes. `prose` counts references inside a sentence, which cannot be repaired mechanically.\n\n'
