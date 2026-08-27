@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "A memory that tends itself.",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "plugins": [
     {
       "name": "phylactery",
       "description": "A memory that tends itself. Basic Memory hooks for Claude Code, and a pass that prunes what they wrote.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Matt Williams"
       },

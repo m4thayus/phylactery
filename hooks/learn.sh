@@ -109,7 +109,8 @@ atoms, and a note spanning several topics matches no query well. When the sessio
 already names the note, `edit_note` it rather than adding a second one.
 
 Write at most two notes. Use `write_note` or `edit_note` only, because `Edit` and `Write` leave the
-search index stale. Pass `directory="/"`, or the note lands where the session-start index cannot see
-it. Say in one line what you wrote, then get on with the reply.
+search index stale. **Pass `project`, naming one of the scopes above.** It is the only argument that
+picks a scope, and `directory` never does. Pass `directory="/"` as well, or the note lands where the
+session-start index cannot see it. Say in one line what you wrote, then get on with the reply.
 EOF
 }
