@@ -13,12 +13,14 @@ that match each message, and one asks the model whether the turn taught it anyth
 
 ## What ships
 
-| hook | fires on | what it does |
+| file | runs on | what it does |
 | --- | --- | --- |
 | `wake.sh` | SessionStart | Prints every note title in the scopes in play. Titles only, never bodies. |
 | `recall.sh` | UserPromptSubmit | Hybrid-searches the message and injects the top note per scope. |
 | `learn.sh` | UserPromptSubmit | Asks the model whether the turn taught it a durable fact. |
 | `inhabit.sh` | sourced | Shared scope routing. Every hook has to agree on which scope a directory is in. |
+| `dream.sh` | the dreamer | The mechanical half of the dream. Assembles the dreamer's input, then executes its verdict. |
+| `dreamer` | dispatched at wake | The agent that reads that input and decides. It proposes and writes, and never removes. |
 
 ### Scopes
 
@@ -92,18 +94,32 @@ ALWAYS="personal work"          # cross-cutting scopes, space-separated
 HUMAN="Ada"                     # your name, for the capture prompt's wording
 HOME_SCOPE="dotfiles"           # scope owning $HOME, for a dotfiles repo whose work tree is $HOME
 STATS_EXCLUDE=""                # a project directory whose writes are maintenance, not signal
+
+GRAVEYARD="$HOME/Vault/graveyard"   # buried notes. Outside MEM, so no reader can see them
+DREAMS="$HOME/Vault/dreams"         # the dream journal
+STATE="$HOME/.local/state/phylactery"   # when this machine last dreamed each scope
 ```
+
+The last three default to siblings of `MEM`, except state, which is machine-local. When this machine
+last dreamed a scope is not a fact another machine should inherit.
 
 ## Checks
 
 ```bash
 bash hooks/wake.sh --check      # asserts the two vault invariants the index needs
 bash hooks/learn.sh --stats     # sessions, turns and note writes per day
+bash hooks/dream.sh --check     # asserts both halves of the dream against a fixture vault
 ```
 
 `--check` catches the two failures that are silent in production. A note with no `title:` drops out
 of a list the index header calls complete. A permalink that diverges from its filename makes the
 index print an identifier that resolves nowhere.
+
+`dream.sh --check` builds a three-note vault in a temp directory and runs a whole dream through it,
+verdict included. Each branch it asserts is silent in production too. A miscounted prose link
+unblocks a bury that breaks someone's sentence, a delta that does not collapse on a sync relitigates
+the whole graveyard, and a mechanism that breaks while exiting 0 reads as a dream that found
+nothing.
 
 ## Conventions
 
@@ -114,5 +130,5 @@ Commit subjects follow [Conventional Commits](https://www.conventionalcommits.or
 
 - `jq` — every hook parses its payload with it.
 - The `basic-memory` CLI — `recall.sh` searches through it.
-
-The dream will add the `claude` CLI and `ollama` with `nomic-embed-text`.
+- `ollama` serving `nomic-embed-text`, and `python3` — `dream.sh` finds graft candidates with them.
+  Standard library only, and a dream still runs without them, one section short.
