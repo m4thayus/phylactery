@@ -14,6 +14,14 @@ STATS_EXCLUDE=""
 
 [ -f "$HOME/.config/phylactery/config.sh" ] && . "$HOME/.config/phylactery/config.sh"
 
+# The dream's three directories, derived from the memory root so a configured vault moves all of
+# them together. The graveyard and the journal sit outside memory/ so that no Basic Memory project
+# can see a buried note. State is machine-local: it records when this machine last dreamed a scope,
+# which is not a fact another machine should inherit.
+: "${GRAVEYARD:=${MEM%/*}/graveyard}"
+: "${DREAMS:=${MEM%/*}/dreams}"
+: "${STATE:=${XDG_STATE_HOME:-$HOME/.local/state}/phylactery}"
+
 # Scope directory names under memory/repos are the Basic Memory scope names, so a new repo scope
 # needs no edit here.
 scope_exists() {
